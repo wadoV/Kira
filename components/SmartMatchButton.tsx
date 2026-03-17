@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { getSmartMatch } from "@/app/actions/ai-matching";
+import Link from "next/link";
 
 export function SmartMatchButton({ pet, caregivers }: { pet: any; caregivers: any[] }) {
   const [loading, setLoading] = useState(false);
@@ -53,11 +54,23 @@ export function SmartMatchButton({ pet, caregivers }: { pet: any; caregivers: an
 
       {result && result.reason && (
         <div
-          className="p-3 rounded-xl text-xs flex flex-col gap-1"
+          className="p-3 rounded-xl text-xs flex flex-col gap-3"
           style={{ background: "#FFF7ED", border: "1px solid var(--kira-orange)" }}
         >
-          <p className="font-bold text-[#EA580C]">¡Match Inteligente!</p>
-          <p style={{ color: "var(--kira-ink)" }}>{result.reason}</p>
+          <div className="flex flex-col gap-1">
+            <p className="font-bold text-[#EA580C]">¡Match Inteligente!</p>
+            <p style={{ color: "var(--kira-ink)" }}>{result.reason}</p>
+          </div>
+          
+          {result.bestMatchId && (
+            <Link 
+              href={`/caregiver/${result.bestMatchId}`}
+              className="flex items-center justify-center font-bold text-white transition-opacity hover:opacity-90 rounded-lg"
+              style={{ background: "var(--kira-orange)", minHeight: "2.5rem" }}
+            >
+              Ver Perfil del Cuidador
+            </Link>
+          )}
         </div>
       )}
     </div>

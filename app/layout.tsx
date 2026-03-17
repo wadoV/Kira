@@ -15,7 +15,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const store = await cookies();
-  const lang = store.get("kira_lang")?.value === "es" ? "es" : "pt";
+  const langRaw = store.get("kira_lang")?.value;
+  const lang = langRaw === "es" || langRaw === "en" ? langRaw : "pt";
 
   return (
     <html lang={lang} suppressHydrationWarning>
@@ -33,6 +34,7 @@ export default async function RootLayout({
                   height={64}
                   className="h-14 w-auto object-contain mix-blend-multiply"
                   priority
+                  suppressHydrationWarning
                 />
               </Link>
             </div>

@@ -1,6 +1,6 @@
 import uiCopy from "../i18n/UI_COPY.json";
 
-export type KiraLocale = "es" | "pt";
+export type KiraLocale = "es" | "pt" | "en";
 
 type Dict = typeof uiCopy;
 

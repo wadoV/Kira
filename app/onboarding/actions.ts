@@ -17,7 +17,7 @@ async function ensureUser() {
     const user = await prisma.user.create({
       data: {
         city: "São Paulo",
-        language: lang === "es" ? "es" : "pt",
+        language: lang === "es" ? "es" : lang === "en" ? "en" : "pt",
       },
       select: { id: true },
     });
@@ -29,7 +29,7 @@ async function ensureUser() {
 }
 
 export async function setLanguageAction(formData: FormData) {
-  const schema = z.object({ lang: z.enum(["es", "pt"]) });
+  const schema = z.object({ lang: z.enum(["es", "pt", "en"]) });
   const parsed = schema.parse({ lang: formData.get("lang") });
   const store = await cookies();
   store.set(COOKIE_LANG, parsed.lang, { httpOnly: true, sameSite: "lax", path: "/" });
@@ -52,7 +52,7 @@ export async function saveRoleAction(formData: FormData) {
 
   await prisma.user.update({
     where: { id: userId },
-    data: { isOwner, isCaregiver, language: lang === "es" ? "es" : "pt" },
+    data: { isOwner, isCaregiver, language: lang === "es" ? "es" : lang === "en" ? "en" : "pt" },
   });
 
   redirect("/onboarding/pet-profile");
