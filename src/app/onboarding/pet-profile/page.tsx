@@ -1,0 +1,65 @@
+import { cookies } from "next/headers";
+import { savePetWizardAction } from "@/src/app/onboarding/actions";
+import { t, type KiraLocale } from "@/src/lib/i18n";
+import { PetWizard } from "@/src/components/PetWizard";
+
+function getLocaleFromCookies(c: Awaited<ReturnType<typeof cookies>>): KiraLocale {
+  const raw = c.get("kira_lang")?.value;
+  return raw === "es" ? "es" : "pt";
+}
+
+export default async function PetProfilePage() {
+  const c = await cookies();
+  const locale = getLocaleFromCookies(c);
+
+  const copy = {
+    header: t(locale, "pet_wizard.header_tell_us"),
+    step1of4: t(locale, "pet_wizard.step_1_of_4"),
+    photoTitle: t(locale, "pet_wizard.photo_title"),
+    photoHelp: t(locale, "pet_wizard.photo_help"),
+    uploadPhoto: t(locale, "pet_wizard.btn_upload_photo"),
+    nameLabel: t(locale, "pet_wizard.pet_name_label"),
+    namePlaceholder: t(locale, "pet_wizard.pet_name_placeholder"),
+    nameHelper: t(locale, "pet_wizard.pet_name_helper"),
+    speciesLabel: t(locale, "pet_wizard.species_label"),
+    speciesDog: t(locale, "pet_wizard.species_dog"),
+    speciesCat: t(locale, "pet_wizard.species_cat"),
+    speciesOther: t(locale, "pet_wizard.species_other"),
+    breedLabel: t(locale, "pet_wizard.breed_label"),
+    breedPlaceholder: t(locale, "pet_wizard.breed_placeholder"),
+    breedHelper: t(locale, "pet_wizard.breed_helper"),
+    ageSizeQuestion: t(locale, "pet_wizard.age_size_question"),
+    ageLabel: t(locale, "pet_wizard.age_label"),
+    agePuppy: t(locale, "pet_wizard.age_puppy"),
+    ageYoung: t(locale, "pet_wizard.age_young"),
+    ageAdult: t(locale, "pet_wizard.age_adult"),
+    ageSenior: t(locale, "pet_wizard.age_senior"),
+    sizeLabel: t(locale, "pet_wizard.size_label"),
+    sizeHint: t(locale, "pet_wizard.size_hint"),
+    sizeXS: t(locale, "pet_wizard.size_xs"),
+    sizeS: t(locale, "pet_wizard.size_s"),
+    sizeM: t(locale, "pet_wizard.size_m"),
+    sizeL: t(locale, "pet_wizard.size_l"),
+    sizeXL: t(locale, "pet_wizard.size_xl"),
+    behaviorTitle: t(locale, "pet_wizard.behavior_title"),
+    behaviorHelper: t(locale, "pet_wizard.behavior_helper"),
+    behaviorNotesLabel: t(locale, "pet_wizard.behavior_notes_label"),
+    behaviorNotesPlaceholder: t(locale, "pet_wizard.behavior_notes_placeholder"),
+    healthTitle: t(locale, "pet_wizard.health_title"),
+    healthNotesLabel: t(locale, "pet_wizard.health_notes_label"),
+    healthNotesPlaceholder: t(locale, "pet_wizard.health_notes_placeholder"),
+    vetContactLabel: t(locale, "pet_wizard.vet_contact_label"),
+    vetNamePlaceholder: t(locale, "pet_wizard.vet_name_placeholder"),
+    vetPhonePlaceholder: t(locale, "pet_wizard.vet_phone_placeholder"),
+    back: t(locale, "common.back"),
+    next: t(locale, "common.next"),
+    savePet: t(locale, "pet_wizard.cta_save_pet"),
+  };
+
+  return (
+    <div className="space-y-4">
+      <PetWizard copy={copy} onSubmitAction={savePetWizardAction} />
+    </div>
+  );
+}
+

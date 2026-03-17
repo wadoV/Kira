@@ -1,0 +1,160 @@
+// KIRA MVP — Prisma schema (Users, Pets, Services)
+// Keep in sync with ../DATABASE_SCHEMA.prisma (project root)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LanguageCode {
+  pt
+  es
+  en
+}
+
+enum PetSpecies {
+  dog
+  cat
+  other
+}
+
+enum PetAgeGroup {
+  puppy
+  young
+  adult
+  senior
+}
+
+enum PetSize {
+  XS
+  S
+  M
+  L
+  XL
+}
+
+enum ServiceType {
+  WALKING
+  DAILY_CARE
+  BOARDING
+  HOUSE_SITTING
+}
+
+enum ExperienceLevel {
+  BEGINNER
+  INTERMEDIATE
+  EXPERT
+}
+
+enum VerificationStatus {
+  NONE
+  ID_SUBMITTED
+  SOCIAL_LINKED
+  VERIFIED
+}
+
+model User {
+  id                String        @id @default(cuid())
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  email             String?       @unique
+  phone             String?       @unique
+  name              String?
+  avatarUrl         String?
+
+  city              String?
+  neighborhood      String?
+  language          LanguageCode  @default(pt)
+
+  isOwner           Boolean       @default(true)
+  isCaregiver       Boolean       @default(false)
+  preferredService  ServiceType?
+
+  bio               String?
+  specialties       String[]      @default([])
+
+  pets              Pet[]
+  caregiverProfile  CaregiverProfile?
+  caregiverServices CaregiverService[]
+
+  @@index([city, neighborhood])
+}
+
+model Pet {
+  id            String      @id @default(cuid())
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  ownerId       String
+  owner         User        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  name          String
+  photoUrl      String?
+
+  species       PetSpecies
+  breed         String?
+
+  ageGroup      PetAgeGroup?
+  size          PetSize?
+
+  behaviorTags  String[]    @default([])
+  behaviorNotes String?
+
+  healthNotes   String?
+  vetName       String?
+  vetPhone      String?
+
+  @@index([ownerId])
+  @@index([species])
+}
+
+model Service {
+  id          String      @id @default(cuid())
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  type        ServiceType @unique
+  isActive    Boolean     @default(true)
+  displayName String?
+
+  caregivers  CaregiverService[]
+}
+
+model CaregiverProfile {
+  id                 String             @id @default(cuid())
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @updatedAt
+
+  userId              String             @unique
+  user                User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  bio                 String?
+  experienceLevel     ExperienceLevel?
+  availabilityJson    Json?
+
+  verificationStatus  VerificationStatus @default(NONE)
+  idDocumentUrl       String?
+  socialLinkUrl       String?
+}
+
+model CaregiverService {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  caregiverId String
+  caregiver   User     @relation(fields: [caregiverId], references: [id], onDelete: Cascade)
+
+  serviceId   String
+  service     Service  @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  priceCents  Int
+
+  @@unique([caregiverId, serviceId])
+  @@index([serviceId])
+}

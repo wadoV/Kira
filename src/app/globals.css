@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --kira-orange: #F97316;
+  --kira-white: #FFFFFF;
+  --kira-ink: #0B1220;
+  --kira-muted: #64748B;
+  --kira-bg: #F7F8FA;
+  --kira-card: #FFFFFF;
+  --kira-border: rgba(15, 23, 42, 0.10);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--kira-bg);
+  color: var(--kira-ink);
+}
+
+.kira-card {
+  background: var(--kira-card);
+  border: 1px solid var(--kira-border);
+  border-radius: 16px;
+}
+
+.kira-primary {
+  background: var(--kira-orange);
+  color: var(--kira-white);
+}
+
+.kira-input {
+  background: var(--kira-card);
+  border: 1px solid var(--kira-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.kira-muted {
+  color: var(--kira-muted);
+}
+

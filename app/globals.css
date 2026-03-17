@@ -1,26 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --kira-orange: #F97316;
+  --kira-white: #FFFFFF;
+  --kira-ink: #0B1220;
+  --kira-muted: #64748B;
+  --kira-bg: #F7F8FA;
+  --kira-card: #FFFFFF;
+  --kira-border: rgba(15, 23, 42, 0.10);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-background: var(--kira-bg);
+  --color-foreground: var(--kira-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--kira-bg);
+  color: var(--kira-ink);
+}
+
+.kira-card {
+  background: var(--kira-card);
+  border: 1px solid var(--kira-border);
+  border-radius: 16px;
+}
+
+.kira-primary {
+  background: var(--kira-orange);
+  color: var(--kira-white);
+}
+
+.kira-input {
+  background: var(--kira-card);
+  border: 1px solid var(--kira-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.kira-muted {
+  color: var(--kira-muted);
 }
